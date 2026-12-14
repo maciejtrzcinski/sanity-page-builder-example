@@ -7,4 +7,10 @@ export default defineCliConfig({
   api: {projectId, dataset},
   // Needed for `sanity schema extract` / typegen against the embedded studio.
   studioHost: 'page-builder-example',
+  typegen: {
+    path: './**/*.{ts,tsx}',
+    schema: 'schema.json',
+    generates: './sanity/sanity.types.ts',
+    overloadClientMethods: true,
+  },
 })
